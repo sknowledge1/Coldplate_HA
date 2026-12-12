@@ -4,6 +4,7 @@ import asyncio
 import hashlib
 import hmac
 import json
+import math
 import re
 import secrets
 import socket
@@ -120,6 +121,7 @@ class Client:
     name: str = ""
     number: str = field(default_factory=lambda: secrets.token_hex(16))
     count: int = 0
+    seen: int = 0
 
     @classmethod
     async def connect(cls, http: ClientSession, config: Object) -> Client:
@@ -180,11 +182,30 @@ class Client:
             auto_decompress=False,
             timeout=REQUEST_TIMEOUT,
         ) as response:
+            if (
+                path == "/api/1/command"
+                and response.status != 200
+                and "X-Coldplate-Signature" in response.headers
+            ):
+                raw = await body(response)
+                self.verify(response, signature, raw)
+                raise ColdplateError(reason(decode(raw)))
             await check_status(response)
             raw = await body(response)
             if signed:
                 self.verify(response, signature, raw)
             return decode(raw)
+
+    async def command(self, action: str, **fields: Any) -> None:
+        """Use a verified frame from this connection. Never retry a write."""
+        if not self.seen:
+            raise ColdplateError("stale")
+        payload = json.dumps(
+            {"do": action, "seen": self.seen, **fields}, allow_nan=False
+        ).encode()
+        result = await self.request("POST", "/api/1/command", payload)
+        if result.get("ok") is not True:
+            raise ColdplateError(reason(result))
 
     async def info(self) -> Object:
         """Only a verified info answer establishes identity."""
@@ -276,12 +297,80 @@ class Client:
                         due = clock() + HEARTBEAT
                     if topic == "bye":
                         return
+                    self.seen = count
                     yield topic, data
                     count += 1
                     pending = asyncio.create_task(self._frame(response, count))
             finally:
+                self.seen = 0
                 pending.cancel()
                 await asyncio.gather(pending, return_exceptions=True)
+
+
+def reason(data: Object) -> str:
+    code = data.get("code")
+    if isinstance(code, str) and re.fullmatch(r"[a-z-]{1,32}", code):
+        return code.replace("-", "_")
+    return "invalid_response"
+
+
+def controls(data: Object, info: Object) -> dict[str, Object]:
+    """Only expose well-formed capabilities in a granted scope."""
+    result = {}
+    scopes = info.get("scopes", [])
+    items = data.get("controls")
+    if not isinstance(items, list):
+        return result
+    for item in items:
+        if not isinstance(item, dict) or not isinstance(item.get("id"), str):
+            continue
+        key, kind = item["id"], item.get("type")
+        if ("values" if kind == "feed" else "control") not in scopes:
+            continue
+        if kind == "select" and key == "host/coldplate/global-profile":
+            options = item.get("options")
+            if (
+                not isinstance(options, list)
+                or not options
+                or not all(
+                    isinstance(o, dict)
+                    and type(o.get("key")) is int
+                    and 1 <= o["key"] <= 16
+                    and isinstance(o.get("name"), str)
+                    for o in options
+                )
+            ):
+                continue
+        elif kind in ("feed", "number"):
+            prefix = "remote" if kind == "feed" else "input"
+            if (
+                not re.fullmatch(rf"host/{prefix}/[A-Za-z0-9-]{{1,32}}", key)
+                or not isinstance(item.get("name", ""), str)
+                or not isinstance(item.get("unit"), str)
+            ):
+                continue
+            if (
+                not all(
+                    type(item.get(n)) in (int, float)
+                    and abs(item[n]) <= 1e15
+                    and math.isfinite(item[n])
+                    for n in ("min", "max")
+                )
+                or item["min"] >= item["max"]
+            ):
+                continue
+            if kind == "number" and not (
+                type(item.get("step")) in (int, float) and 0 < item["step"] <= 1e15
+            ):
+                continue
+            if kind == "feed" and not (
+                type(item.get("age")) is int and 1 <= item["age"] <= 600
+            ):
+                continue
+        else:
+            continue
+        result[key] = item
+    return result
 
 
 def catalogue(data: Object) -> list[Object]:
@@ -311,5 +400,8 @@ async def probe(http: ClientSession, config: Object) -> Object:
         async with aclosing(client.events()) as events:
             async for topic, data in events:
                 if topic == "catalogue":
-                    return {"info": info, "catalogue": catalogue(data)}
+                    result = {"info": info, "catalogue": catalogue(data)}
+                    if "controls" in data:
+                        result["controls"] = controls(data, info)
+                    return result
     raise ColdplateError()

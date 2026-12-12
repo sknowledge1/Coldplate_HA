@@ -20,7 +20,8 @@ and password. The demo uses its own key and port `3194`.
   redirects and proxies. Use an IPv4 address to avoid DNS queries.
 - The [Coldplate API](https://github.com/sknowledge1/Coldplate/blob/main/docs/home-assistant.md)
   signs requests, replies and events over plain HTTP. Others on the
-  network can read names and measurements and delay or block updates.
+  network can read names, measurements and commands. They can also
+  delay or block updates.
   Check remote access, notifications and data exports in Home Assistant
   separately.
 - Pair over a trusted connection to Home Assistant. The key is stored
@@ -51,6 +52,20 @@ Check the zone or use a bridged adapter.
 For a routed, trusted VLAN, you may need **Answer Home Assistant in other
 private networks too**. This widens access to all private networks,
 including some VPNs. Restrict access at the firewall first.
+
+### A control is missing or a sensor stops sending
+
+Check [permissions on the PC](monitoring.md#choose-what-home-assistant-can-change).
+The selector only appears for manual profile choice. Automatic rules,
+safe mode or an older service can leave you with read access only.
+When **Unsafe control link** is on, open **Remote** on the PC to see
+what needs changing. Repeated commands may be refused. Wait for a
+fresh reading before trying again.
+
+For a sensor binding, check its problem entity and **Repairs**. Check
+the sensor's unit, range and time since the last report. Even a steady
+temperature needs a fresh report. If the unit or destination changed,
+remove the old binding and add a new one.
 
 ### Address or key changes
 

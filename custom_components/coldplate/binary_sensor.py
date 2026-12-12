@@ -16,7 +16,18 @@ async def async_setup_entry(hass, entry, async_add_entities) -> None:
 
 
 def entities(coordinator):
-    for kind in ("reachable", "resting"):
+    for sub_id, sub in coordinator.entry.subentries.items():
+        yield BindingStatus(
+            coordinator,
+            {
+                "id": f"binding_{sub_id}",
+                "kind": "binding",
+                "subentry": sub_id,
+                "shown": True,
+                "title": sub.title,
+            },
+        )
+    for kind in ("reachable", "resting", "blocked"):
         yield Flag(coordinator, {"id": kind, "kind": kind, "shown": True})
     for device in coordinator.devices:
         for kind in ("connected", "changed"):
@@ -57,6 +68,8 @@ class Flag(ColdplateEntity, BinarySensorEntity):
         match self.kind:
             case "reachable":
                 return self.coordinator.online
+            case "blocked":
+                return self.coordinator.data.get("blocked")
             case "resting":
                 return self.coordinator.data.get("resting")
             case "connected":
@@ -69,3 +82,28 @@ class Flag(ColdplateEntity, BinarySensorEntity):
         if self.item["id"] == "octo/alarm":
             return value == 2
         return value if isinstance(value, bool) else None
+
+
+class BindingStatus(ColdplateEntity, BinarySensorEntity):
+    """Report a stalled or rejected sensor binding separately from the PC."""
+
+    _attr_device_class = BinarySensorDeviceClass.PROBLEM
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+    _attr_translation_key = "binding"
+
+    def __init__(self, coordinator, item):
+        super().__init__(coordinator, item)
+        self._attr_translation_placeholders = {"name": item["title"]}
+
+    @property
+    def is_on(self):
+        status = self.coordinator.bindings.status.get(self.item["subentry"])
+        return None if status in (None, "waiting") else status != "sent"
+
+    @property
+    def extra_state_attributes(self):
+        return {
+            "status": self.coordinator.bindings.status.get(
+                self.item["subentry"], "waiting"
+            )
+        }

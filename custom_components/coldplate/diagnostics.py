@@ -14,4 +14,7 @@ async def async_get_config_entry_diagnostics(hass, entry):
         "values": len(coordinator.items),
         "shown": sum(i.get("shown") is True for i in coordinator.items.values()),
         "repair": coordinator.repair,
+        "controls": len(coordinator.controls),
+        "bindings": len(entry.subentries),
+        "refusal": coordinator.refusal,
     }

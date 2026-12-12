@@ -1,0 +1,213 @@
+{
+  "title": "Coldplate",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mit Coldplate verbinden",
+        "description": "Öffne in Coldplate „Fernzugriff → Home Assistant“. Erlaube dort Anfragen aus diesem Netzwerk.",
+        "menu_options": {
+          "pair": "Kopplungszeichenfolge einfügen",
+          "manual": "Adresse und Schlüssel eingeben"
+        }
+      },
+      "pair": {
+        "title": "Mit Coldplate koppeln",
+        "description": "Kopiere die Kopplungszeichenfolge auf deinem PC im lokalen Netzwerk. Halte sie geheim.",
+        "data": {
+          "pairing": "Kopplungszeichenfolge"
+        }
+      },
+      "manual": {
+        "title": "Verbindungsdaten eingeben",
+        "data": {
+          "host": "Lokale IPv4-Adresse oder Rechnername",
+          "port": "Port",
+          "api_key": "Schlüssel"
+        }
+      },
+      "reconfigure": {
+        "title": "Verbindung aktualisieren",
+        "description": "Lass das Feld für den Schlüssel leer, um den bisherigen Schlüssel zu behalten.",
+        "data": {
+          "host": "Lokale IPv4-Adresse oder Rechnername",
+          "port": "Port",
+          "api_key": "Neuer Schlüssel"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Erneut mit Coldplate koppeln",
+        "description": "Kopiere in Coldplate unter „Fernzugriff → Home Assistant“ die aktuelle Kopplungszeichenfolge.",
+        "data": {
+          "pairing": "Kopplungszeichenfolge"
+        }
+      },
+      "confirm": {
+        "title": "Mit Coldplate verbinden",
+        "description": "Prüfe, ob Coldplate unter „Fernzugriff“ die Adresse {host} anzeigt. Gib den Schlüssel dieses Rechners ein.",
+        "data": {
+          "api_key": "Kopplungsschlüssel"
+        }
+      }
+    },
+    "error": {
+      "invalid_host": "Verwende eine IPv4-Adresse oder einen Rechnernamen ohne Protokoll, Pfad oder Port.",
+      "invalid_pairing": "Prüfe die Kopplungszeichenfolge, den Port und den 32-stelligen Hexadezimalschlüssel.",
+      "not_local": "Jede IPv4-Adresse muss privat, eine Loopback-Adresse oder linklokal sein.",
+      "bad_key": "Coldplate hat den Schlüssel abgelehnt. Kopiere die aktuelle Kopplungszeichenfolge.",
+      "switched_off": "Erlaube in Coldplate Anfragen von Home Assistant aus diesem Netzwerk.",
+      "not_near": "Verwende dasselbe LAN oder erlaube in Coldplate ausdrücklich andere private Netzwerke.",
+      "unsupported": "Prüfe den Port und verwende Coldplate mit API-Version 1.",
+      "cannot_connect": "Prüfe den PC, die Adresse, den Port und die Firewall.",
+      "busy": "Coldplate ist beschäftigt. Versuche es gleich noch einmal.",
+      "no_session": "Die Sitzung ist abgelaufen. Versuche es erneut.",
+      "invalid_response": "Die Antwort von Coldplate konnte nicht überprüft werden. Prüfe den Dienst und den Schlüssel."
+    },
+    "abort": {
+      "already_configured": "Diese Coldplate-Instanz ist bereits eingerichtet.",
+      "unique_id_mismatch": "Das ist eine andere Coldplate-Instanz. Füge sie separat hinzu.",
+      "reauth_successful": "Anmeldung bei Coldplate aktualisiert.",
+      "reconfigure_successful": "Verbindung zu Coldplate aktualisiert.",
+      "not_local": "Die Ankündigung enthält keine unterstützte lokale Coldplate-Adresse."
+    },
+    "flow_title": "Coldplate auf {host}"
+  },
+  "issues": {
+    "not_near": {
+      "title": "{name} hat dieses Netzwerk abgelehnt",
+      "description": "Verbinde den PC und Home Assistant mit demselben LAN. Für ein vertrauenswürdiges VLAN kannst du unter „Fernzugriff → Home Assistant“ auch andere private Netzwerke erlauben."
+    },
+    "switched_off": {
+      "title": "Überwachung auf {name} ist ausgeschaltet",
+      "description": "Erlaube in Coldplate unter „Fernzugriff → Home Assistant“ Anfragen aus diesem Netzwerk. Entferne die Integration, wenn du die Überwachung nicht mehr brauchst."
+    },
+    "unsupported": {
+      "title": "Coldplate-API auf {name} nicht gefunden",
+      "description": "Prüfe den Port unter „Neu konfigurieren“ und verwende Coldplate mit API-Version 1."
+    },
+    "not_local": {
+      "title": "{name} hat keine lokale Adresse",
+      "description": "Konfiguriere die Verbindung mit einer privaten IPv4-Adresse neu."
+    },
+    "wrong_instance": {
+      "title": "Die Kennung von {name} hat sich geändert",
+      "description": "Prüfe die Adresse und stelle die ursprüngliche Kontendatei von Coldplate wieder her. Füge einen Ersatzrechner separat hinzu."
+    },
+    "binding": {
+      "title": "Coldplate empfängt keine Werte mehr für {name}",
+      "description": "Die Sensorzuordnung meldet „{reason}“. Prüfe die Einheit und das Alter des Messwerts sowie die Freigabe in Coldplate."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "reachable": {
+        "name": "Erreichbar"
+      },
+      "connected": {
+        "name": "OCTO verbunden"
+      },
+      "changed": {
+        "name": "Einstellungen geändert"
+      },
+      "resting": {
+        "name": "Automatisierung pausiert"
+      },
+      "alarm": {
+        "name": "Alarm"
+      },
+      "named_alarm": {
+        "name": "Alarm für {name}"
+      },
+      "temperature_alarm": {
+        "name": "Alarm für Temperatur {number}"
+      },
+      "flow_alarm": {
+        "name": "Durchflussalarm"
+      },
+      "speed_alarm": {
+        "name": "Drehzahlalarm"
+      },
+      "stalled": {
+        "name": "Kein Drehzahlsignal"
+      },
+      "boosting": {
+        "name": "Startboost"
+      },
+      "binding": {
+        "name": "Problem bei der Übertragung von {name}"
+      },
+      "blocked": {
+        "name": "Unsichere Steuerungsverbindung"
+      }
+    },
+    "sensor": {
+      "temperature": {
+        "name": "Temperatur {number}"
+      },
+      "flow": {
+        "name": "Durchfluss"
+      },
+      "speed": {
+        "name": "Drehzahl"
+      },
+      "output": {
+        "name": "Ausgangsleistung"
+      },
+      "voltage": {
+        "name": "Spannung"
+      },
+      "current": {
+        "name": "Stromstärke"
+      },
+      "power": {
+        "name": "Leistung"
+      },
+      "profile": {
+        "name": "Geräteprofil"
+      },
+      "global_profile": {
+        "name": "Globales Profil"
+      }
+    },
+    "select": {
+      "global_profile": {
+        "name": "Globales Profil"
+      }
+    }
+  },
+  "config_subentries": {
+    "binding": {
+      "title": "Sensorzuordnung",
+      "entry_type": "Sensorzuordnung",
+      "step": {
+        "user": {
+          "title": "Coldplate-Wert auswählen",
+          "data": {
+            "target": "Ziel"
+          }
+        },
+        "sensor": {
+          "title": "Messwerte an {name} senden",
+          "description": "Wähle einen Sensor mit einer zu {unit} passenden Einheit. Die Übertragung endet, wenn der Sensor zu lange keinen Wert meldet.",
+          "data": {
+            "entity_id": "Sensor",
+            "age": "Höchstalter der letzten Meldung in Sekunden"
+          }
+        }
+      },
+      "abort": {
+        "no_values": "Lege in Coldplate einen freien Messwert an und erlaube Messwerte von Home Assistant."
+      }
+    }
+  },
+  "exceptions": {
+    "withdrawn": {
+      "message": "Diese Auswahl ist in Coldplate nicht mehr erlaubt."
+    },
+    "offline": {
+      "message": "Warte, bis die Verbindung zu Coldplate wieder steht."
+    },
+    "refused": {
+      "message": "Coldplate konnte die Änderung nicht vornehmen ({reason}). Prüfe „Fernzugriff“ in Coldplate."
+    }
+  }
+}
