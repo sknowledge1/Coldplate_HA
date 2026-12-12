@@ -61,7 +61,7 @@ else has it. Try the examples on the demo first.
 | --- | --- | --- |
 | Choose a quiet profile | Enable **Allow changes to selected profiles and inputs**. Mark two global profiles. Turn off automatic profile choice. | Use the **Global profile** selector. The read-only sensor still shows the current number. |
 | Change a numeric input | Mark an active input such as Boost under the same switch. | Set its number within the displayed limits. Wait for Coldplate to confirm the value. |
-| Send room temperature | Enable **Accept readings from Home Assistant**. Add a reading called Room in °C. Set limits and an expiry time. | Under **Devices & services → Coldplate**, add a sensor binding. Select Room, a temperature sensor and the maximum age of its last report. |
+| Send room temperature | Enable **Accept readings from Home Assistant**. Add a reading called Room in °C. Set limits and an expiry time. | Under **Devices & services → Coldplate**, choose **Add a sensor binding**. Select Room, a temperature sensor and the maximum age of its last report. |
 
 A profile choice leaves the start profile unchanged. A numeric input
 stays at its last value until changed. Unmark it to withdraw access and

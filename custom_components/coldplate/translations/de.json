@@ -176,7 +176,6 @@
   },
   "config_subentries": {
     "binding": {
-      "title": "Sensorzuordnung",
       "entry_type": "Sensorzuordnung",
       "step": {
         "user": {
@@ -196,6 +195,9 @@
       },
       "abort": {
         "no_values": "Lege in Coldplate einen freien Messwert an und erlaube Messwerte von Home Assistant."
+      },
+      "initiate_flow": {
+        "user": "Sensorzuordnung hinzufügen"
       }
     }
   },

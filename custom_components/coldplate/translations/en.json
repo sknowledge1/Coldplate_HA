@@ -176,7 +176,6 @@
   },
   "config_subentries": {
     "binding": {
-      "title": "Sensor binding",
       "entry_type": "Sensor binding",
       "step": {
         "user": {
@@ -196,6 +195,9 @@
       },
       "abort": {
         "no_values": "Add an unbound reading in Coldplate and enable readings from Home Assistant."
+      },
+      "initiate_flow": {
+        "user": "Add a sensor binding"
       }
     }
   },
