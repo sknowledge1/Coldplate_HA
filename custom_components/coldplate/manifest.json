@@ -1,0 +1,14 @@
+{
+  "domain": "coldplate",
+  "name": "Coldplate",
+  "categories": ["computers_network.monitoring"],
+  "codeowners": ["@sknowledge1"],
+  "config_flow": true,
+  "connectivity": ["network"],
+  "documentation": "https://github.com/sknowledge1/Coldplate_HA",
+  "integration_type": "hub",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/sknowledge1/Coldplate_HA/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

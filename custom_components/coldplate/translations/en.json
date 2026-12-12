@@ -1,0 +1,57 @@
+{
+  "title": "Coldplate",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Coldplate",
+        "description": "In Coldplate, open Remote → Home Assistant. Turn on Answer Home Assistant in this network.",
+        "menu_options": {"pair": "Paste the pairing string", "manual": "Enter the address and key"}
+      },
+      "pair": {"title": "Pair with Coldplate", "description": "Copy the pairing string from Coldplate on your local network. Keep it private.", "data": {"pairing": "Pairing string"}},
+      "manual": {"title": "Enter connection details", "data": {"host": "Local IPv4 address or host name", "port": "Port", "api_key": "Key"}},
+      "reconfigure": {"title": "Update the connection", "description": "Leave the key blank to keep your current key.", "data": {"host": "Local IPv4 address or host name", "port": "Port", "api_key": "New key"}},
+      "reauth_confirm": {"title": "Pair with Coldplate again", "description": "Copy a fresh pairing string from Remote → Home Assistant in Coldplate.", "data": {"pairing": "Pairing string"}}
+    },
+    "error": {
+      "invalid_host": "Use an IPv4 address or a host name without a scheme, path or port.",
+      "invalid_pairing": "Check the pairing string, port and 32-digit hexadecimal key.",
+      "not_local": "Every IPv4 address must be private, loopback or link-local.",
+      "bad_key": "Coldplate refused the key. Copy the current pairing string.",
+      "switched_off": "Turn on Answer Home Assistant in this network in Coldplate.",
+      "not_near": "Connect on the same LAN or explicitly allow other private networks in Coldplate.",
+      "unsupported": "Check the port and use Coldplate with API version 1.",
+      "cannot_connect": "Check the PC, address, port and firewall.",
+      "busy": "Coldplate is busy. Try again shortly.",
+      "no_session": "The session expired. Try again.",
+      "invalid_response": "Could not verify the Coldplate response. Check the service and key."
+    },
+    "abort": {
+      "already_configured": "This Coldplate instance is already configured.",
+      "unique_id_mismatch": "This is a different Coldplate instance. Add it separately.",
+      "reauth_successful": "Coldplate authentication updated.",
+      "reconfigure_successful": "Coldplate connection updated."
+    }
+  },
+  "issues": {
+    "not_near": {"title": "{name} refused this network", "description": "Connect the PC and Home Assistant to the same LAN. For a trusted VLAN, enable Answer Home Assistant in other private networks too in Remote → Home Assistant."},
+    "switched_off": {"title": "Monitoring is off on {name}", "description": "In Coldplate, open Remote → Home Assistant and turn on Answer Home Assistant in this network. Remove the integration if you no longer want monitoring."},
+    "unsupported": {"title": "Cannot find the Coldplate API on {name}", "description": "Check the port in Reconfigure and use Coldplate with API version 1."},
+    "not_local": {"title": "{name} has a non-local address", "description": "Reconfigure the connection with a private IPv4 address."},
+    "wrong_instance": {"title": "The identity of {name} changed", "description": "Check the configured address and restore the original Coldplate account file. Add a replacement PC separately."}
+  },
+  "entity": {
+    "binary_sensor": {
+      "reachable": {"name": "Reachable"}, "connected": {"name": "OCTO connected"},
+      "changed": {"name": "Settings changed"}, "resting": {"name": "Automation resting"},
+      "alarm": {"name": "Alarm"}, "named_alarm": {"name": "{name} alarm"},
+      "temperature_alarm": {"name": "Temperature {number} alarm"}, "flow_alarm": {"name": "Flow alarm"},
+      "speed_alarm": {"name": "Speed alarm"}, "stalled": {"name": "No speed signal"}, "boosting": {"name": "Start boost"}
+    },
+    "sensor": {
+      "temperature": {"name": "Temperature {number}"}, "flow": {"name": "Flow"},
+      "speed": {"name": "Speed"}, "output": {"name": "Output power"},
+      "voltage": {"name": "Voltage"}, "current": {"name": "Current"}, "power": {"name": "Power"},
+      "profile": {"name": "Device profile"}, "global_profile": {"name": "Global profile"}
+    }
+  }
+}

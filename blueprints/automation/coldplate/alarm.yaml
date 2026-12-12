@@ -1,0 +1,25 @@
+blueprint:
+  name: Coldplate alarm notification
+  description: Choose an OCTO alarm and a notification action for your phone or a local display.
+  domain: automation
+  source_url: https://github.com/sknowledge1/Coldplate_HA/blob/main/blueprints/automation/coldplate/alarm.yaml
+  input:
+    alarm:
+      name: Alarm
+      selector:
+        entity:
+          filter:
+            integration: coldplate
+            domain: binary_sensor
+            device_class: problem
+    notify:
+      name: Notification
+      description: Choose the notification action and enter the message. Phone notifications can use the internet.
+      selector:
+        action: {}
+triggers:
+  - trigger: state
+    entity_id: !input alarm
+    to: "on"
+actions: !input notify
+mode: single

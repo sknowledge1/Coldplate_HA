@@ -1,0 +1,46 @@
+blueprint:
+  name: Coldplate lost controller or no flow
+  description: Run an action when the OCTO stays disconnected or flow stays at zero. A sleeping PC does not count.
+  domain: automation
+  source_url: https://github.com/sknowledge1/Coldplate_HA/blob/main/blueprints/automation/coldplate/lost-or-no-flow.yaml
+  input:
+    connected:
+      name: OCTO connected
+      description: Select OCTO connected on the Coldplate service.
+      selector:
+        entity:
+          filter:
+            integration: coldplate
+            domain: binary_sensor
+            device_class: connectivity
+    flow:
+      name: Flow sensor (optional)
+      default: ""
+      selector:
+        entity:
+          filter:
+            integration: coldplate
+            domain: sensor
+            device_class: volume_flow_rate
+    duration:
+      name: Wait for
+      default:
+        minutes: 3
+      selector:
+        duration: {}
+    notify:
+      name: Alert action
+      selector:
+        action: {}
+trigger_variables:
+  controller: !input connected
+  meter: !input flow
+triggers:
+  - trigger: template
+    value_template: >-
+      {{ is_state(controller, 'off') or
+         (is_state(controller, 'on') and meter != '' and
+          is_number(states(meter)) and states(meter) | float(1) <= 0) }}
+    for: !input duration
+actions: !input notify
+mode: single

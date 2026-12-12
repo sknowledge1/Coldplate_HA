@@ -1,0 +1,124 @@
+{
+  "catalogue": {
+    "values": [
+      {
+        "decimals": 1,
+        "device": "d-1234abcd",
+        "id": "octo/sensor1",
+        "kind": "temperature",
+        "name": "Water Temperature",
+        "shown": true,
+        "unit": "celsius"
+      },
+      {
+        "decimals": 1,
+        "device": "d-1234abcd",
+        "id": "octo/flow",
+        "kind": "flow",
+        "name": "Flow",
+        "unit": "litre-per-hour"
+      },
+      {
+        "decimals": 0,
+        "device": "d-1234abcd",
+        "fan": 1,
+        "id": "octo/fan1/speed",
+        "kind": "speed",
+        "name": "Fan 1",
+        "shown": true,
+        "unit": "rpm"
+      },
+      {
+        "decimals": 1,
+        "device": "d-1234abcd",
+        "fan": 1,
+        "id": "octo/fan1/output",
+        "kind": "output",
+        "name": "Fan 1",
+        "shown": true,
+        "unit": "percent"
+      },
+      {
+        "decimals": 1,
+        "device": "d-1234abcd",
+        "extra": true,
+        "fan": 1,
+        "id": "octo/fan1/current",
+        "kind": "current",
+        "name": "Fan 1",
+        "unit": "ampere"
+      },
+      {
+        "decimals": 0,
+        "device": "d-1234abcd",
+        "id": "octo/alarm",
+        "kind": "alarm",
+        "shown": true
+      },
+      {
+        "decimals": 0,
+        "device": "d-1234abcd",
+        "id": "octo/profile",
+        "kind": "profile",
+        "shown": true
+      },
+      {
+        "decimals": 0,
+        "device": "d-1234abcd",
+        "extra": true,
+        "fan": 1,
+        "id": "octo/fan1/stalled",
+        "kind": "stalled",
+        "name": "Fan 1"
+      },
+      {
+        "decimals": 0,
+        "device": "d-1234abcd",
+        "extra": true,
+        "fan": 1,
+        "id": "octo/fan1/boosting",
+        "kind": "boosting",
+        "name": "Fan 1"
+      },
+      {
+        "decimals": 0,
+        "id": "host/coldplate/global-profile",
+        "kind": "global-profile",
+        "shown": true
+      },
+      {
+        "decimals": 1,
+        "extra": true,
+        "id": "host/virtual/water-delta",
+        "kind": "temperature-difference",
+        "name": "Water delta",
+        "unit": "celsius"
+      }
+    ]
+  },
+  "state": {
+    "devices": {
+      "d-1234abcd": {
+        "changed": false,
+        "connected": true,
+        "values": {
+          "octo/alarm": 0,
+          "octo/fan1/boosting": false,
+          "octo/fan1/current": 0.1,
+          "octo/fan1/output": 41.7,
+          "octo/fan1/speed": 703,
+          "octo/fan1/stalled": false,
+          "octo/flow": 0.0,
+          "octo/profile": 1,
+          "octo/sensor1": 33.6
+        }
+      }
+    },
+    "resting": false,
+    "time": 1797092968,
+    "values": {
+      "host/coldplate/global-profile": 1,
+      "host/virtual/water-delta": -18.2
+    }
+  }
+}

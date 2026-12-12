@@ -1,0 +1,41 @@
+blueprint:
+  name: Coldplate warm coolant
+  description: Start room ventilation or cooling when the coolant stays above a threshold.
+  domain: automation
+  source_url: https://github.com/sknowledge1/Coldplate_HA/blob/main/blueprints/automation/coldplate/warm-coolant.yaml
+  input:
+    coolant:
+      name: Coolant temperature
+      selector:
+        entity:
+          filter:
+            integration: coldplate
+            domain: sensor
+            device_class: temperature
+    threshold:
+      name: Above
+      description: Use the unit displayed by Home Assistant for the selected temperature.
+      selector:
+        number:
+          min: 0
+          max: 400
+          step: 0.1
+          mode: box
+    duration:
+      name: Wait for
+      default:
+        minutes: 5
+      selector:
+        duration: {}
+    cooling:
+      name: Room cooling action
+      description: Choose a room fan or climate action. Schedule its stop in the same sequence if needed.
+      selector:
+        action: {}
+triggers:
+  - trigger: numeric_state
+    entity_id: !input coolant
+    above: !input threshold
+    for: !input duration
+actions: !input cooling
+mode: single
