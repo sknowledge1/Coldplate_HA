@@ -11,7 +11,7 @@ prepares a GitHub draft. A maintainer reviews and publishes it.
 1. Set the version in the manifest. Use a patch for fixes and a minor
    version for new features. Before 1.0, bump the minor version for
    breaking changes. From 1.0 onwards, bump the major version for breaking
-   changes. For the first release, confirm the proposed `0.1.0`.
+   changes.
 2. Check the minimum Home Assistant version in [hacs.json](../hacs.json)
    against the [README](../README.md#before-you-start). Confirm the
    required Coldplate API version, the tested versions and any limitations.
@@ -22,17 +22,33 @@ prepares a GitHub draft. A maintainer reviews and publishes it.
    breaking changes, including changed entity IDs or blueprint inputs.
    Use absolute URLs for links in release notes so they work on GitHub
    and in Home Assistant.
-4. Leave `## [Unreleased]` empty. Under it, insert a heading in the form
-   `## [X.Y.Z] - YYYY-MM-DD` with the intended release date, then the
-   grouped bullets. Keep older releases below, newest first.
+4. Move the highlights below an empty `## [Unreleased]` section. Follow
+   the [release format](#release-format) and keep the newest version first.
 5. Run the [local checks](../CONTRIBUTING.md#local-checks) and preview
    the exact notes. Substitute the proposed tag throughout this guide.
 
 ```sh
-python tools/release_notes.py v0.1.0
+python tools/release_notes.py v0.5.1
 ```
 
 Review the result and merge the release PR after validation passes.
+
+## Release format
+
+- Use `## **vX.Y.Z** · N changes from M contributors · YYYY-MM-DD`.
+  Count commits including merges and distinct human authors since the
+  previous tag. Check the range with `git rev-list --count PREVIOUS..HEAD`
+  and `git shortlog -sn PREVIOUS..HEAD`. Account for the release commit
+  and the chosen merge method. Use singular forms for a count of one.
+- Lead with up to seven highlights. Each starts with `**Feature.**` and
+  one sentence of at most 20 words about what users can do. Keep version
+  requirements and migration instructions visible before the full list.
+  If there are additional fixes or performance improvements, summarise
+  only those left out of the highlights, for example `### Plus 3 more bug fixes.`
+- Copy the expandable **Full changelog** block from the previous release.
+  Under `### What's Changed`, credit authors and link each merged PR or
+  direct commit. End with a link comparing the previous and new tags.
+  Keep the blank lines inside `<details>` so GitHub renders the Markdown.
 
 ## Tag the reviewed commit
 
@@ -50,7 +66,7 @@ git status --short
 Run the preview again from that commit. Create and push only this tag.
 
 ```sh
-tag=v0.1.0
+tag=v0.5.1
 python tools/release_notes.py "$tag" &&
   git tag -a "$tag" -m "Coldplate for Home Assistant $tag" &&
   git push origin "refs/tags/$tag"
