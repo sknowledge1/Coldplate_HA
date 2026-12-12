@@ -1,0 +1,41 @@
+"""Native units for both incoming and outgoing measurements."""
+
+from homeassistant.components.sensor import SensorDeviceClass as Class
+from homeassistant.const import UnitOfRatio
+
+UNITS = {
+    "number": (None, None),
+    "rational": (None, None),
+    "celsius": ("°C", Class.TEMPERATURE),
+    "fahrenheit": ("°F", Class.TEMPERATURE),
+    "kelvin": ("K", Class.TEMPERATURE),
+    "litre-per-hour": ("L/h", Class.VOLUME_FLOW_RATE),
+    "litre-per-minute": ("L/min", Class.VOLUME_FLOW_RATE),
+    "gallon-per-hour": ("gal/h", Class.VOLUME_FLOW_RATE),
+    "gallon-per-minute": ("gal/min", Class.VOLUME_FLOW_RATE),
+    "rpm": ("rpm", None),
+    "percent": (UnitOfRatio.PERCENTAGE, None),
+    "frames-per-second": ("fps", None),
+    "times": ("×", None),
+    "milliampere": ("mA", Class.CURRENT),
+    "ampere": ("A", Class.CURRENT),
+    "millivolt": ("mV", Class.VOLTAGE),
+    "volt": ("V", Class.VOLTAGE),
+    "milliwatt": ("mW", Class.POWER),
+    "watt": ("W", Class.POWER),
+    "kilowatt": ("kW", Class.POWER),
+    "hertz": ("Hz", Class.FREQUENCY),
+    "kilohertz": ("kHz", Class.FREQUENCY),
+    "megahertz": ("MHz", Class.FREQUENCY),
+    "gigahertz": ("GHz", Class.FREQUENCY),
+    "megabyte": ("MiB", Class.DATA_SIZE),
+    "gigabyte": ("GiB", Class.DATA_SIZE),
+    "megabyte-per-second": ("MB/s", Class.DATA_RATE),
+    "millisecond": ("ms", Class.DURATION),
+    "second": ("s", Class.DURATION),
+    "minute": ("min", Class.DURATION),
+    "hour": ("h", Class.DURATION),
+    "day": ("d", Class.DURATION),
+    "millibar": ("mbar", Class.PRESSURE),
+    "bar": ("bar", Class.PRESSURE),
+}

@@ -30,6 +30,14 @@ def test_blueprint_import_links():
     [
         ("alarm", {"alarm": "binary_sensor.octo_alarm", "notify": ACTION}),
         (
+            "quiet-at-night",
+            {
+                "profile": "select.desk_global_profile",
+                "quiet": "2 · Quiet",
+                "daytime": "1 · Day",
+            },
+        ),
+        (
             "lost-or-no-flow",
             {"connected": "binary_sensor.desk_octo_connected", "notify": ACTION},
         ),

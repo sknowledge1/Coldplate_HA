@@ -7,6 +7,12 @@ for changes to the Linux application.
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-12
+
+This first release requires Home Assistant 2026.12.0 and Coldplate 0.6.0
+or newer. Pairing starts with read access. Keep the web page off if you
+only use Home Assistant.
+
 ### Added
 
 - Pair on a trusted IPv4 LAN using a pairing string or a local address,
@@ -17,3 +23,9 @@ for changes to the Linux application.
   Reconfigure a changed address or replace a key on the existing entry.
 - Import automations for alarm notifications, a disconnected controller
   or lost flow, and sustained high coolant temperature.
+- Allow a selection of global profiles and numeric inputs on the PC.
+  The quiet-at-night blueprint switches between two permitted profiles.
+- Send readings from a bound Home Assistant sensor. Coldplate drops an
+  expired reading, including a room temperature used for a difference.
+- Find a PC on the LAN when discovery is enabled in Coldplate.
+- Use English or German setup and entity labels.

@@ -31,7 +31,12 @@ def watch_catalogue(entry, platform, async_add_entities, factory):
                 registry.async_remove(entity_id)
         new = [value for key, value in current.items() if key not in known]
         if new:
-            async_add_entities(new)
+            normal = [item for item in new if "subentry" not in item.item]
+            if normal:
+                async_add_entities(normal)
+            for item in new:
+                if "subentry" in item.item:
+                    async_add_entities([item], config_subentry_id=item.item["subentry"])
         known.clear()
         known.update(current)
 

@@ -9,7 +9,7 @@ devices use the names you gave them in Coldplate.
 
 | Device | Enabled when present |
 | --- | --- |
-| Coldplate service | Reachable, OCTO connected, Automation resting, Global profile |
+| Coldplate service | Reachable, OCTO connected, Automation resting, Global profile, Unsafe control link |
 | OCTO | Temperatures, flow, Alarm, enabled temperature and flow alarms, Settings changed, Device profile |
 | Fan or pump | Speed in rpm, Output power in percent and any enabled speed alarm |
 
@@ -51,6 +51,37 @@ Home Assistant keeps the last catalogue across restarts and reconnects
 automatically. If the PC is awake and the connection stays down, see
 [troubleshooting](troubleshooting.md).
 
+## Choose what Home Assistant can change
+
+Open **Remote → Home Assistant** on the PC. Anyone with the key receives
+the same permissions. Make a new key before granting access if anyone
+else has it. Try the examples on the demo first.
+
+| To do this | In Coldplate | In Home Assistant |
+| --- | --- | --- |
+| Choose a quiet profile | Enable **Allow changes to selected profiles and inputs**. Mark two global profiles. Turn off automatic profile choice. | Use the **Global profile** selector. The read-only sensor still shows the current number. |
+| Change a numeric input | Mark an active input such as Boost under the same switch. | Set its number within the displayed limits. Wait for Coldplate to confirm the value. |
+| Send room temperature | Enable **Accept readings from Home Assistant**. Add a reading called Room in °C. Set limits and an expiry time. | Under **Devices & services → Coldplate**, choose **Add a sensor binding**. Select Room, a temperature sensor and the maximum age of its last report. |
+
+A profile choice leaves the start profile unchanged. A numeric input
+stays at its last value until changed. Unmark it to withdraw access and
+use the button under it to return to its startup value. An automation
+must use the full selector option, for example **2 · Quiet**.
+
+For the room example, select the water probe on the PC and choose **Make
+Water minus room**. Look for the difference under Virtual Sensors. To
+see it in Home Assistant, enable the optional entity. The integration
+converts compatible units, including °F to °C, and stops sending readings
+when their reports are too old. Remove the binding to stop sending.
+Coldplate clears the reading at its own expiry time.
+
+Coldplate checks the live OCTO, saved profiles and dependent values.
+A command cannot change a pump or alarm setting. If **Unsafe control link**
+turns on or Coldplate refuses a command, check **Remote** on the PC.
+Check fallback power before using a software sensor. An OCTO can retain
+the previous reading for another 15 seconds. See the
+[service checks](https://github.com/sknowledge1/Coldplate/blob/main/docs/home-assistant.md#checks-on-the-pc).
+
 ## Example dashboard
 
 Add a manual card to a dashboard. Replace the example IDs with the IDs
@@ -86,6 +117,9 @@ choose the actions to run. The links track the development branch.
   waits three minutes by default. Choose **OCTO connected** on the service
   device. Optionally add the flow sensor to catch zero or negative flow.
   A sleeping PC and an unknown flow reading do not trigger this alert.
+- [Quiet at night](https://github.com/sknowledge1/Coldplate_HA/blob/main/blueprints/automation/coldplate/quiet-at-night.yaml)
+  changes between two permitted options at the times you choose. Copy
+  the full option names from the profile selector.
 - [Warm coolant](https://github.com/sknowledge1/Coldplate_HA/blob/main/blueprints/automation/coldplate/warm-coolant.yaml)
   starts room cooling when the temperature stays above your threshold
   for five minutes by default. Use the temperature unit displayed by

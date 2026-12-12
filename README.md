@@ -6,23 +6,25 @@
 Monitor coolant temperature, flow, fan and pump speeds, alarms and active
 profiles in Home Assistant. [Coldplate](https://github.com/sknowledge1/Coldplate)
 runs on your Linux PC and controls compatible Aqua Computer hardware.
-This community integration is **read-only**. The PC keeps cooling even
-when Home Assistant is offline.
+Pairing gives read access. You can also allow selected profile changes,
+numeric inputs and sensor readings from Home Assistant. The PC keeps
+cooling when Home Assistant is offline.
 
 | What you want to do | Where to start |
 | --- | --- |
 | Check the PC and its OCTO | [Devices, entities and connection states](docs/monitoring.md) |
+| Choose profiles or send room temperature | [Optional controls and sensor bindings](docs/monitoring.md#choose-what-home-assistant-can-change) |
 | Graph coolant temperature | [Example dashboard](docs/monitoring.md#example-dashboard) |
 | Get an alarm notification or start room cooling | [Automation blueprints](docs/monitoring.md#automations) |
 | Move the PC, change a key or fix pairing | [Connection guide](docs/troubleshooting.md) |
 
 ## Before you start
 
-- Use Home Assistant **2026.12.0 or newer** and a Coldplate build with
-  **Remote → Home Assistant** and API v1. You can leave the Coldplate
+- Use Home Assistant **2026.12.0 or newer** and Coldplate **0.6.0 or
+  newer** with API v1. You can leave the Coldplate
   web page off. Monitoring needs no cloud account or MQTT broker.
 - Use a trusted IPv4 LAN. The stream is signed, but anyone who can see
-  the HTTP traffic can read the names and measurements. Keep the
+  the HTTP traffic can read the names, measurements and commands. Keep the
   pairing string private. [Check network access](docs/troubleshooting.md#network-and-privacy)
   before enabling the service.
 
@@ -33,7 +35,7 @@ Network alerts can be delayed or lost.
 
 ## Install
 
-Choose one method. The manual installation works before the first release.
+Choose one method.
 
 ### Manual installation
 
@@ -50,7 +52,7 @@ configuration directory, then restart Home Assistant.
 
 ### Marketplace
 
-Once a release is available, open **Settings → Marketplace → Add from link**
+Open **Settings → Marketplace → Add from link**
 as an administrator. Connect GitHub when prompted and enter
 `https://github.com/sknowledge1/Coldplate_HA`. Select **Add**, choose
 **Integration** if asked, install Coldplate and restart Home Assistant.
@@ -69,6 +71,12 @@ for details.
 3. Check **Reachable** on the Coldplate service device. **OCTO connected**
    tells you whether the controller is available. Open the OCTO and its
    fan or pump devices to see their readings.
+
+For discovery, enable **Announce Coldplate on this network** on the PC.
+Allow mDNS on UDP port 5353 on your LAN. Confirm the discovered address
+and enter the key in Home Assistant. The signed instance must match.
+Discovery stays off by default and works only on the PC's local network.
+A change of address still needs **Reconfigure**.
 
 To try a simulated OCTO, run `coldplate --demo` and pair with its separate
 key on port `3194`. Close the demo and remove its entry when finished.

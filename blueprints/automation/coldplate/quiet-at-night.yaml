@@ -1,0 +1,52 @@
+blueprint:
+  name: Coldplate quiet at night
+  description: Choose two permitted global profiles. Copy the full option names from the profile selector, including their numbers. Coldplate checks each change on the PC.
+  domain: automation
+  source_url: https://github.com/sknowledge1/Coldplate_HA/blob/main/blueprints/automation/coldplate/quiet-at-night.yaml
+  input:
+    profile:
+      name: Global profile
+      selector:
+        entity:
+          filter:
+            - integration: coldplate
+              domain: select
+    quiet:
+      name: Night option
+      selector:
+        text: {}
+    daytime:
+      name: Day option
+      selector:
+        text: {}
+    evening:
+      name: Start of quiet hours
+      default: "22:00:00"
+      selector:
+        time: {}
+    morning:
+      name: End of quiet hours
+      default: "07:00:00"
+      selector:
+        time: {}
+triggers:
+  - trigger: time
+    at: !input evening
+    id: night
+  - trigger: time
+    at: !input morning
+    id: day
+variables:
+  selector_entity: !input profile
+  quiet_option: !input quiet
+  day_option: !input daytime
+  desired: "{{ quiet_option if trigger.id == 'night' else day_option }}"
+conditions:
+  - condition: template
+    value_template: "{{ desired in (state_attr(selector_entity, 'options') or []) and not is_state(selector_entity, desired) }}"
+actions:
+  - action: select.select_option
+    target:
+      entity_id: !input profile
+    data:
+      option: "{{ desired }}"
