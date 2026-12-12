@@ -17,13 +17,12 @@ prepares a GitHub draft. A maintainer reviews and publishes it.
    required Coldplate API version, the tested versions and any limitations.
    Update the [test pin](../requirements-test.txt) and
    [notes generator](../tools/release_notes.py) if requirements change.
-3. Review the merged changes since the last tag against
-   [Unreleased](../CHANGELOG.md). Describe migration and recovery for
-   breaking changes, including changed entity IDs or blueprint inputs.
-   Use absolute URLs for links in release notes so they work on GitHub
-   and in Home Assistant.
-4. Move the highlights below an empty `## [Unreleased]` section. Follow
-   the [release format](#release-format) and keep the newest version first.
+3. Review merged PRs and direct commits since the previous tag. Use
+   `git log --first-parent --oneline PREVIOUS_TAG..HEAD` to find them.
+   Document any migration and recovery steps, including changes to
+   entity IDs or blueprint inputs.
+4. Add the release to the top of the [changelog](../CHANGELOG.md)
+   using the [release format](#release-format) below.
 5. Run the [local checks](../CONTRIBUTING.md#local-checks) and preview
    the exact notes. Substitute the proposed tag throughout this guide.
 
@@ -35,20 +34,23 @@ Review the result and merge the release PR after validation passes.
 
 ## Release format
 
-- Use `## **vX.Y.Z** · N changes from M contributors · YYYY-MM-DD`.
-  Count commits including merges and distinct human authors since the
-  previous tag. Check the range with `git rev-list --count PREVIOUS..HEAD`
-  and `git shortlog -sn PREVIOUS..HEAD`. Account for the release commit
-  and the chosen merge method. Use singular forms for a count of one.
-- Lead with up to seven highlights. Each starts with `**Feature.**` and
-  one sentence of at most 20 words about what users can do. Keep version
-  requirements and migration instructions visible before the full list.
-  If there are additional fixes or performance improvements, summarise
-  only those left out of the highlights, for example `### Plus 3 more bug fixes.`
-- Copy the expandable **Full changelog** block from the previous release.
-  Under `### What's Changed`, credit authors and link each merged PR or
-  direct commit. End with a link comparing the previous and new tags.
-  Keep the blank lines inside `<details>` so GitHub renders the Markdown.
+Follow [Coldplate's changelog](https://github.com/sknowledge1/Coldplate/blob/main/CHANGELOG.md).
+
+- Start with `## [X.Y.Z] - YYYY-MM-DD`. When users need to act before
+  updating, add one italic sentence directly below the heading.
+- Use `### Changed`, `### Added`, `### Removed` and `### Fixed` in that
+  order. Omit empty groups. Put breaking changes first in their group
+  and prefix them with `**Breaking:**`.
+- Write one line per change, starting with an imperative verb. End it
+  with the linked PR or commit in parentheses. Use absolute URLs as in
+  the first release. Keep each change to 90 characters before its links
+  and each release to 25 changes.
+- At the end of the file, add the version's link above the older links.
+  Use `[X.Y.Z]: https://github.com/sknowledge1/Coldplate_HA/releases/tag/vX.Y.Z`.
+
+The GitHub draft opens with a short introduction, then repeats the entry
+without its version heading. Check the **Downloads** list against the
+assets and the installation link against the tagged README.
 
 ## Tag the reviewed commit
 
@@ -73,9 +75,8 @@ python tools/release_notes.py "$tag" &&
 ```
 
 The tag triggers [Validate](../.github/workflows/validate.yaml) again.
-The draft job checks that the commit is on `main`, that the tag, manifest
-and newest dated entry agree, and that no pending changes remain. Only
-this job has write access.
+The draft job checks that the commit is on `main` and that the tag,
+manifest and newest dated entry agree. Only this job has write access.
 
 ## Review and publish
 
