@@ -3,6 +3,7 @@
 import asyncio
 import json
 from copy import deepcopy
+from pathlib import Path
 from unittest.mock import AsyncMock, patch
 
 from homeassistant.components.sensor.const import DEVICE_CLASS_UNITS
@@ -10,6 +11,7 @@ from homeassistant.config_entries import SOURCE_USER
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers import issue_registry as ir
+from homeassistant.util.yaml import parse_yaml
 from pytest_homeassistant.common import MockConfigEntry, start_reauth_flow
 
 from custom_components.coldplate.client import ColdplateError
@@ -26,6 +28,21 @@ def add_entry(hass, config):
     )
     entry.add_to_hass(hass)
     return entry
+
+
+async def test_dashboard_example(hass, config, offline):
+    """Verify the dashboard in the guide against the demo's default entities."""
+    guide = await hass.async_add_executor_job(Path("docs/monitoring.md").read_text)
+    example = guide.split("```yaml\n", 1)[1].split("```", 1)[0]
+    dashboard = parse_yaml(example)
+    entry = add_entry(hass, config)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    assert dashboard["cards"]
+    for card in dashboard["cards"]:
+        for entity_id in card["entities"]:
+            assert hass.states.get(entity_id) is not None, entity_id
+    assert await hass.config_entries.async_unload(entry.entry_id)
 
 
 async def test_pair_and_reconfigure(hass, config, offline):

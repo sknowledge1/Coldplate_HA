@@ -15,6 +15,16 @@ ACTION = [
 ]
 
 
+def test_blueprint_import_links():
+    """Keep the guide's import links in sync with each blueprint and its path."""
+    guide = Path("docs/monitoring.md").read_text(encoding="utf-8")
+    repo = "https://github.com/sknowledge1/Coldplate_HA/blob/main"
+    for path in Path("blueprints/automation/coldplate").glob("*.yaml"):
+        url = load_yaml(path)["blueprint"]["source_url"]
+        assert url == f"{repo}/{path.as_posix()}"
+        assert f"]({url})" in guide
+
+
 @pytest.mark.parametrize(
     ("name", "inputs"),
     [

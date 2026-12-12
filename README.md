@@ -1,148 +1,100 @@
 # Coldplate for Home Assistant
 
-See coolant temperature, flow, fan and pump speeds, alarms and active
+[![Validate](https://github.com/sknowledge1/Coldplate_HA/actions/workflows/validate.yaml/badge.svg?branch=main)](https://github.com/sknowledge1/Coldplate_HA/actions/workflows/validate.yaml)
+[Changelog](CHANGELOG.md) · [Releases](https://github.com/sknowledge1/Coldplate_HA/releases) · [Troubleshooting](docs/troubleshooting.md)
+
+Monitor coolant temperature, flow, fan and pump speeds, alarms and active
 profiles in Home Assistant. [Coldplate](https://github.com/sknowledge1/Coldplate)
-is independent Linux fan and pump control for compatible Aqua Computer
-hardware. This integration is read-only. The PC runs the cooling system
-even when Home Assistant is offline.
+runs on your Linux PC and controls compatible Aqua Computer hardware.
+This community integration is **read-only**. The PC keeps cooling even
+when Home Assistant is offline.
+
+| What you want to do | Where to start |
+| --- | --- |
+| Check the PC and its OCTO | [Devices, entities and connection states](docs/monitoring.md) |
+| Graph coolant temperature | [Example dashboard](docs/monitoring.md#example-dashboard) |
+| Get an alarm notification or start room cooling | [Automation blueprints](docs/monitoring.md#automations) |
+| Move the PC, change a key or fix pairing | [Connection guide](docs/troubleshooting.md) |
+
+## Before you start
+
+- Use Home Assistant **2026.12.0 or newer** and a Coldplate build with
+  **Remote → Home Assistant** and API v1. You can leave the Coldplate
+  web page off. Monitoring needs no cloud account or MQTT broker.
+- Use a trusted IPv4 LAN. The stream is signed, but anyone who can see
+  the HTTP traffic can read the names and measurements. Keep the
+  pairing string private. [Check network access](docs/troubleshooting.md#network-and-privacy)
+  before enabling the service.
+
+Tested with Home Assistant 2026.12.2 and Coldplate's demo. Real hardware,
+flow readings, the flow alarm and Linux driver readings remain untested
+with this integration. Keep cooling protection on the PC and controller.
+Network alerts can be delayed or lost.
 
 ## Install
 
-Use Home Assistant 2026.12 or newer and a Coldplate build with **Remote →
-Home Assistant** and API v1. The integration works without an MQTT broker,
-the Coldplate web page or a cloud account.
+Choose one method. The manual installation works before the first release.
 
-- **From source** — Copy the entire [coldplate](custom_components/coldplate)
-  folder into your Home Assistant configuration directory under
-  `custom_components/`. Check that `custom_components/coldplate/manifest.json`
-  exists. Restart Home Assistant. To update, replace the folder and restart.
-- **After a GitHub release** — In [Settings → Marketplace](https://www.home-assistant.io/integrations/marketplace/#custom-repositories),
-  choose **Add from link**. Enter `https://github.com/sknowledge1/Coldplate_HA`,
-  choose **Integration** if asked, then install Coldplate and restart.
-  This needs GitHub access. A catalog listing is optional.
+### Manual installation
+
+- **From source** — Copy the entire [coldplate folder](custom_components/coldplate)
+  into `custom_components/` in your Home Assistant configuration directory.
+  Create `custom_components/` if needed.
+- **From a [release](https://github.com/sknowledge1/Coldplate_HA/releases)** —
+  Download `coldplate.zip` and `SHA256SUMS` together. Check the download
+  with `sha256sum -c SHA256SUMS`, then extract the ZIP directly into
+  the Home Assistant configuration directory.
+
+Check that `custom_components/coldplate/manifest.json` exists in the
+configuration directory, then restart Home Assistant.
+
+### Marketplace
+
+Once a release is available, open **Settings → Marketplace → Add from link**
+as an administrator. Connect GitHub when prompted and enter
+`https://github.com/sknowledge1/Coldplate_HA`. Select **Add**, choose
+**Integration** if asked, install Coldplate and restart Home Assistant.
+See [custom repositories](https://www.home-assistant.io/integrations/marketplace/#custom-repositories)
+for details.
 
 ## Pair on your LAN
 
 1. On the PC, open **Remote → Home Assistant** in Coldplate. Turn on
-   **Answer Home Assistant in this network**. Optionally give the PC a
-   name. Choose **Copy the Pairing String**. Keep the string private.
+   **Answer Home Assistant in this network**. Optionally name the PC,
+   then choose **Copy the Pairing String**.
 2. In Home Assistant, open **Settings → Devices & services → Add integration**.
-   Choose **Coldplate** and paste the string, or enter the PC's local
-   IPv4 address or host name, port and key separately.
-3. Check **Reachable** on the service device. Open its **OCTO** device
-   for temperatures and alarms. Each output has a device with the name
-   you gave it in Coldplate. Enable optional entities in their settings.
+   Select **Coldplate → Paste the pairing string**. You can also choose
+   **Enter the address and key** and supply the local IPv4 address or
+   host name, port (default `3184`) and key separately.
+3. Check **Reachable** on the Coldplate service device. **OCTO connected**
+   tells you whether the controller is available. Open the OCTO and its
+   fan or pump devices to see their readings.
 
-The default port is 3184. To try a made-up OCTO, run `coldplate --demo`
-and pair with the demo on port 3194. The demo has a separate key. Close
-it and remove the demo entry when done.
+To try a simulated OCTO, run `coldplate --demo` and pair with its separate
+key on port `3194`. Close the demo and remove its entry when finished.
 
-## What you can monitor
+## Update or remove
 
-| Where | Enabled when present |
-| --- | --- |
-| Service | Reachable, OCTO connected, automation resting and global profile |
-| OCTO | Temperatures, flow, active alarm, each enabled alarm, changed settings and device profile |
-| Each fan or pump | Speed in rpm and output power in percent |
+Read the [changelog](CHANGELOG.md) and make a private Home Assistant
+backup before updating. For Marketplace installs, use **Settings → Updates**.
+For manual installs, replace the entire `custom_components/coldplate/`
+folder with the new copy. Restart Home Assistant and check **Reachable**
+and your automations. Restore the backup if you need to roll back.
+[Imported blueprints](docs/monitoring.md#automations) are separate files.
 
-A temperature appears once it has read. Flow appears after a positive
-reading or when its alarm is enabled. An output appears once it reports
-speed or is marked as a pump. Profile numbers follow automatic switches
-too. Global profile −1 means none. An alarm clears when it stops sounding,
-even if Coldplate remembers it.
+To stop monitoring, turn off **Answer Home Assistant in this network**.
+Remove the Coldplate entry under **Settings → Devices & services**. This
+removes its devices and entities. Uninstall via Marketplace or delete
+the manually installed `custom_components/coldplate/` folder, then restart.
+Close any firewall exception you no longer need.
 
-Optional entities start disabled. They include voltage, current, watts,
-start boost and loss of the speed signal. A missing signal alone cannot
-tell you a fan has stalled. Host, virtual and Linux driver readings are
-also optional. A direct difference between two temperatures in the same
-unit is a temperature delta. Ambiguous virtual temperatures keep their
-unit without absolute temperature conversion.
+## Support and contributing
 
-Coldplate pushes alarm and connection changes at once. It sends changed
-measurements at most every ten seconds. Home Assistant can keep long-term
-statistics for measurements. A missing sample reads **Unknown**. A
-disconnected OCTO makes only its own readings unavailable. If the PC
-sleeps, **Reachable** turns off and all other entities are unavailable.
-Home Assistant keeps the last catalogue across restarts and reconnects
-automatically. Do not rely on network alerts for cooling protection.
-
-Tested with Home Assistant 2026.12.2 and Coldplate's demo. Real hardware,
-flow and the flow alarm have not been tested with this integration.
-Other devices only supply readings exposed through Linux drivers. Those
-readings are untested and have no device alarms or profiles here.
-
-## Example dashboard
-
-Add a manual card and replace these example entity IDs with yours.
-
-```yaml
-type: vertical-stack
-cards:
-  - type: entities
-    title: Cooling
-    entities:
-      - binary_sensor.desk_reachable
-      - binary_sensor.desk_octo_connected
-      - binary_sensor.octo_alarm
-      - sensor.desk_global_profile
-      - sensor.pump_speed
-  - type: history-graph
-    hours_to_show: 6
-    entities:
-      - sensor.octo_water_temperature
-```
-
-## Automations
-
-In **Settings → Automations & scenes → Blueprints**, import a link
-below and create an automation. Choose the entities and actions.
-You can also copy the YAML files into `blueprints/automation/coldplate/`
-under your configuration directory and reload automations.
-
-- [Send an alarm to a phone or local display](https://github.com/sknowledge1/Coldplate_HA/blob/main/blueprints/automation/coldplate/alarm.yaml)
-- [Alert if the OCTO stays disconnected or flow stays at zero](https://github.com/sknowledge1/Coldplate_HA/blob/main/blueprints/automation/coldplate/lost-or-no-flow.yaml)
-- [Start room cooling when the coolant stays warm](https://github.com/sknowledge1/Coldplate_HA/blob/main/blueprints/automation/coldplate/warm-coolant.yaml)
-
-Choose local actions to keep notifications and climate control on your
-LAN. Phone notifications may travel through an external service.
-
-## Network and privacy
-
-Home Assistant opens an outbound IPv4 connection to the PC. It never
-listens for Coldplate. Every IPv4 answer for the host must be loopback,
-private or link-local. Each session uses a checked numeric address and
-refuses redirects and proxies. Use an IP address to avoid DNS queries.
-Coldplate's [API](https://github.com/sknowledge1/Coldplate/blob/main/docs/home-assistant.md)
-uses signed requests, responses and events over plain HTTP. Someone on
-the network can read names and measurements and delay or block updates.
-
-- Keep both systems on a trusted LAN. Do not forward ports on your router
-  or publish either service through a proxy. Restrict access in the PC's
-  firewall to Home Assistant. Check remote access and exports in Home
-  Assistant separately.
-- Use a trusted connection to Home Assistant when pairing. The key is
-  stored in its configuration and backups and in Coldplate's
-  `accounts.json`. Keep copies private. Diagnostics here contain only
-  counts and status. See [Security](SECURITY.md) for private reports.
-- Reserve the PC's address or use a local name. Use **Reconfigure** if
-  the address or port changes. After **New Key**, enter the new key
-  there or wait for a reauthentication prompt and paste a fresh string.
-- For a container on a bridge, use the PC's LAN address. Loopback reaches
-  the container itself. A VM behind NAT may have a separate firewall
-  zone. Check the zone or use a bridged adapter. On a routed, trusted
-  VLAN, you may need **Answer Home Assistant in other private networks too**.
-  This widens access to all private networks, including some VPNs.
-  Shared address space (100.64.0.0/10) and IPv6 are unsupported.
-- To stop monitoring, switch off **Answer Home Assistant in this network**
-  and remove the entry in Home Assistant. The web page has a separate
-  switch. Close any firewall exception you no longer need.
-
-## Development and licence
-
-Use Python 3.14 in a virtual environment. Install
-`python -m pip install -r requirements-test.txt` and run `python -m pytest`.
-The suite uses a reduced recording from the demo and Coldplate's fixed
-signature vectors. CI also runs hassfest and the Marketplace checks.
+Read the [troubleshooting guide](docs/troubleshooting.md) before
+[reporting a bug](https://github.com/sknowledge1/Coldplate_HA/issues).
+Report [security problems privately](SECURITY.md).
+[Contributing](CONTRIBUTING.md) covers local checks and pull requests.
+Maintainers can follow the [release guide](docs/releasing.md).
 
 Licensed under [GNU GPL version 3](LICENSE) or, at your option, any later
 version (SPDX `GPL-3.0-or-later`). The [Flow Window icon](https://github.com/sknowledge1/Coldplate/tree/main/assets/icons/flow-window)
