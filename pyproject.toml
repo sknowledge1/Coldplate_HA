@@ -10,6 +10,5 @@ target-version = "py314"
 [tool.rumdl.per-file-ignores]
 # GitHub supplies the pull request title.
 ".github/pull_request_template.md" = ["MD041"]
-
-[tool.rumdl.MD033]
-allowed-elements = ["details", "summary"]
+# Keep each change and its source links together. The release checker limits the text.
+"CHANGELOG.md" = ["MD013"]

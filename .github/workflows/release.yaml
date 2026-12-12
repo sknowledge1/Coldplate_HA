@@ -43,5 +43,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" --verify-tag --draft \
-            --title "Coldplate for Home Assistant $GITHUB_REF_NAME" \
+            --title "Coldplate for Home Assistant ${GITHUB_REF_NAME#v}" \
             --notes-file "$RUNNER_TEMP/notes.md" coldplate.zip SHA256SUMS

@@ -51,12 +51,10 @@ pairing strings, account files, device identifiers or network details.
    or [troubleshooting guide](docs/troubleshooting.md) where relevant.
    Use the labels in [English translations](custom_components/coldplate/translations/en.json).
    Link to instructions that already exist.
-4. For a change users will notice, add a bullet under **Unreleased** in
-   the [changelog](CHANGELOG.md). Start with a short bold label including
-   the full stop, then describe the outcome in one sentence. For example,
-   `- **Reconnection.** Your sensors reconnect when the PC wakes.`
-   Explain any migration steps. Leave internal changes, credits and
-   release counts for the [release PR](docs/releasing.md).
+4. Describe what users will notice and any migration steps in the PR.
+   Maintainers write the [changelog](CHANGELOG.md) in the
+   [release PR](docs/releasing.md#release-format) so each change can
+   link to its merged pull request or commit.
 5. Fill in the [PR template](.github/pull_request_template.md). Link the
    issue with `Closes #123` only if the change resolves it. Give repeatable
    checks and results, and distinguish demo coverage from hardware tests.

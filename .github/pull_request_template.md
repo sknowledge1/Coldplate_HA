@@ -25,5 +25,5 @@
 
 - [ ] I ran the relevant checks and explained any gaps above.
 - [ ] I updated the affected guides and examples, or they still apply.
-- [ ] I added a user-facing change to Unreleased, or no entry is needed.
+- [ ] I described any user-facing changes and migration steps for the release notes.
 - [ ] I checked the diff and attachments for private data.
