@@ -29,6 +29,18 @@ and password. The demo uses its own key and port `3194`.
   `accounts.json`. Keep these private. If a key or pairing string was
   exposed, [replace the key](../SECURITY.md) immediately.
 
+## Other pairing options
+
+- **Manual entry** — Choose **Enter the address and key**. Supply the
+  PC’s local IPv4 address or host name, port (default `3184`) and key.
+- **Discovery** — Enable **Announce Coldplate on this network** on the PC
+  and allow mDNS on UDP port 5353. Confirm the discovered address and
+  enter the key in Home Assistant. The signed instance must match.
+  Discovery is off by default and works only on the PC’s local network.
+  If the address changes, use [Reconfigure](#address-or-key-changes).
+- **Demo** — Run `coldplate --demo` to simulate an OCTO. Pair with its
+  separate key on port `3194`. Close the demo and remove its entry when done.
+
 ## Pairing and repairs
 
 | Symptom | What to check |
@@ -78,6 +90,14 @@ After **New Key** in Coldplate, enter the replacement key in
 **Reconfigure**. Alternatively, paste a fresh pairing string when Home
 Assistant asks you to authenticate again. Repeated key refusals must
 persist for at least three minutes before the prompt appears.
+
+## Remove Coldplate
+
+Turn off **Answer Home Assistant in this network** on the PC. Remove the
+Coldplate entry under **Settings → Devices & services** to remove its
+devices and entities. Uninstall via Marketplace or delete the manually
+installed `custom_components/coldplate/` folder. Restart Home Assistant
+and close any firewall exception you no longer need.
 
 ## Report a problem
 
