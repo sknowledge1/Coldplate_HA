@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="816" viewBox="0 0 1200 408">
+  <title>Coldplate for Home Assistant</title>
+  <rect width="1200" height="408" rx="18" fill="#10181C"/>
+  <g transform="translate(125 84) scale(7.5)">
+    <path fill="#D88E61" d="M1 14 14 2H18L31 14V17H27V26L23 30H9L5 26V17H1Z"/>
+    <path fill="#283B3D" d="M9 15 16 8.5 23 15V24L21 26H11L9 24Z"/>
+    <path fill="#81B7B5" d="M9 19C12.8 14.8 18.3 23.2 23 19V24L21 26H11L9 24Z"/>
+  </g>
+  <g font-family="Noto Sans, sans-serif" font-size="90" letter-spacing="-4">
+    <text x="416" y="182" fill="#FBFAF6">Coldplate</text>
+    <text x="416" y="282" fill="#81B7B5" font-weight="700">Home Assistant</text>
+  </g>
+</svg>
