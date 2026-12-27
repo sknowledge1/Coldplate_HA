@@ -1,3 +1,5 @@
 pytest-homeassistant==2026.12.2
+# pytest-homeassistant 2026.12.2 mocks habluetooth.util.recover_adapter, absent in 10.0.1.
+habluetooth==9.0.0
 ruff==0.17.7
 rumdl==0.4.2
