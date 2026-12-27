@@ -41,8 +41,10 @@ also runs hassfest and the Marketplace checks.
 | Automations | [Blueprint tests](tests/test_blueprints.py) with required and optional inputs |
 | Guides or release notes | Markdown links, current UI labels, example IDs and the [release checks](tests/test_release_notes.py) |
 
-For a manual check, use a test Home Assistant instance and
-[the demo](README.md#pair-on-your-lan). Check **Reachable**, a temperature
+For a manual check, copy [the coldplate folder](custom_components/coldplate)
+into `custom_components/` in a test Home Assistant configuration directory.
+Restart Home Assistant and pair with
+[the demo](docs/troubleshooting.md#other-pairing-options). Check **Reachable**, a temperature
 and an output. Close the demo and check the [offline states](docs/monitoring.md#connection-states).
 Use synthetic values in tests and screenshots. Never commit real keys,
 pairing strings, account files, device identifiers or network details.
