@@ -15,8 +15,8 @@ prepares a GitHub draft. A maintainer reviews and publishes it.
 2. Check the minimum Home Assistant version in [hacs.json](../hacs.json)
    against the [README](../README.md#before-you-start). Confirm the
    required Coldplate API version, the tested versions and any limitations.
-   Update the [test pin](../requirements-test.txt) and
-   [notes generator](../tools/release_notes.py) if requirements change.
+   Check that Validate passes on the minimum and latest stable Core
+   releases. It resolves both versions automatically.
 3. Review merged PRs and direct commits since the previous tag. Use
    `git log --first-parent --oneline PREVIOUS_TAG..HEAD` to find them.
    Document any migration and recovery steps, including changes to
