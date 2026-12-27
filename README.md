@@ -1,4 +1,4 @@
-# Coldplate for Home Assistant
+# ![Coldplate for Home Assistant](docs/banner.png)
 
 [![Validate](https://github.com/sknowledge1/Coldplate_HA/actions/workflows/validate.yaml/badge.svg?branch=main)](https://github.com/sknowledge1/Coldplate_HA/actions/workflows/validate.yaml)
 [Changelog](CHANGELOG.md) · [Releases](https://github.com/sknowledge1/Coldplate_HA/releases) · [Troubleshooting](docs/troubleshooting.md)

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 32 32">
+  <title>Coldplate for Home Assistant — Flow House</title>
+  <path fill="#D88E61" d="M1 14 14 2H18L31 14V17H27V26L23 30H9L5 26V17H1Z"/>
+  <path fill="#283B3D" d="M9 15 16 8.5 23 15V24L21 26H11L9 24Z"/>
+  <path fill="#81B7B5" d="M9 19C12.8 14.8 18.3 23.2 23 19V24L21 26H11L9 24Z"/>
+</svg>
