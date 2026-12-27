@@ -7,18 +7,26 @@ Report [security problems privately](SECURITY.md).
 
 ## Local checks
 
-From the repository root, use Python 3.14.2 or newer in the 3.14 series.
-The test dependency pins the Home Assistant version.
+Validate tests the latest stable Home Assistant Core release on PyPI and
+the minimum in [hacs.json](hacs.json) daily, on changes and before release
+drafts. Run these commands from the repository root for each target in a
+fresh environment. Replace `latest` with `minimum` for the second run.
+Use the Python version required by that Core release (currently 3.14.2
+or newer in the 3.14 series).
 
 ```sh
-python3.14 -m venv .venv
-. .venv/bin/activate
-python -m pip install -r requirements-test.txt
+target=latest
+version=$(python3 tools/ha_version.py "$target")
+python3.14 -m venv ".venv/$target"
+. ".venv/$target/bin/activate"
+python -m pip install -r requirements-test.txt \
+  "homeassistant==$version" "pytest-homeassistant==$version"
 ruff check .
 ruff format --check .
 rumdl check --no-cache . .github/pull_request_template.md
 python tools/release_notes.py
 python -m pytest -q
+deactivate
 ```
 
 The tests use a reduced demo recording, simulated connections and
