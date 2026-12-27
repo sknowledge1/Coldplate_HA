@@ -1,5 +1,4 @@
-pytest-homeassistant==2026.12.3
-# Match Core’s Bluetooth manifest so the test fixture can mock recover_adapter.
-habluetooth==7.2.1
+# Use the Bluetooth dependencies matched to the Home Assistant test fixtures.
+pytest-homeassistant[bluetooth]
 ruff==0.17.7
 rumdl==0.4.2

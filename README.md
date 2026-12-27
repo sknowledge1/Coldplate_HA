@@ -28,7 +28,9 @@ cooling when Home Assistant is offline.
   pairing string private. [Check network access](docs/troubleshooting.md#network-and-privacy)
   before enabling the service.
 
-Automated tests use Home Assistant 2026.12.3 and Coldplate demo data.
+[Validate](https://github.com/sknowledge1/Coldplate_HA/actions/workflows/validate.yaml)
+runs daily against the minimum and latest stable Home Assistant Core
+releases using Coldplate demo data.
 Real hardware, flow readings, the flow alarm and Linux driver readings
 remain untested with this integration. Keep cooling protection on the
 PC and controller. Network alerts can be delayed or lost.

@@ -33,18 +33,30 @@ jobs:
           category: integration
           comment: "false"
   test:
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [minimum, latest]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Resolve Home Assistant Core and Python
+        id: core
+        run: python3 tools/ha_version.py "${{ matrix.target }}" --github-output "$GITHUB_OUTPUT"
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
-          python-version: "3.14"
+          python-version: ${{ steps.core.outputs.python }}
           cache: pip
           cache-dependency-path: requirements-test.txt
-      - run: python -m pip install -r requirements-test.txt
+      - name: Install Home Assistant Core ${{ steps.core.outputs.version }} and matching fixtures
+        env:
+          HA_VERSION: ${{ steps.core.outputs.version }}
+        run: |
+          python -m pip install -r requirements-test.txt \
+            "homeassistant==$HA_VERSION" "pytest-homeassistant==$HA_VERSION"
       - run: ruff check .
       - run: ruff format --check .
       - run: rumdl check --no-cache . .github/pull_request_template.md
