@@ -1,6 +1,20 @@
 # ![Coldplate for Home Assistant](docs/banner.png)
 
-[![Validate](https://github.com/sknowledge1/Coldplate_HA/actions/workflows/validate.yaml/badge.svg?branch=main)](https://github.com/sknowledge1/Coldplate_HA/actions/workflows/validate.yaml)
+[![latest release](https://img.shields.io/github/v/release/sknowledge1/Coldplate_HA)](https://github.com/sknowledge1/Coldplate_HA/releases/latest)
+[![Home Assistant: 2026.12.0+](https://img.shields.io/badge/Home%20Assistant-2026.12.0%2B-blue)](#before-you-start)
+[![Coldplate: 0.6.0+](https://img.shields.io/badge/Coldplate-0.6.0%2B-blue)](#before-you-start)
+[![API: v1](https://img.shields.io/badge/API-v1-7952b3)](#before-you-start)
+
+[![demo: pair with Coldplate](https://img.shields.io/badge/demo-pair%20with%20Coldplate-008578)](docs/troubleshooting.md#other-pairing-options)
+[![languages: EN / DE](https://img.shields.io/badge/languages-EN%20%2F%20DE-blue)](https://github.com/sknowledge1/Coldplate_HA/tree/main/custom_components/coldplate/translations)
+[![install: Marketplace](https://img.shields.io/badge/install-Marketplace-blue)](#marketplace)
+[![connection: local network](https://img.shields.io/badge/connection-local%20network-008578)](docs/troubleshooting.md#network-and-privacy)
+
+[![validation](https://img.shields.io/github/actions/workflow/status/sknowledge1/Coldplate_HA/validate.yaml?branch=main&label=validation)](https://github.com/sknowledge1/Coldplate_HA/actions/workflows/validate.yaml)
+[![ZIP downloads](https://img.shields.io/github/downloads/sknowledge1/Coldplate_HA/coldplate.zip?displayAssetName=false&label=ZIP%20downloads&color=blue)](https://github.com/sknowledge1/Coldplate_HA/releases)
+[![Coldplate: ecosystem](https://img.shields.io/badge/Coldplate-ecosystem-7952b3)](https://github.com/sknowledge1/Coldplate)
+[![licence: GPL-3.0-or-later](https://img.shields.io/badge/licence-GPL--3.0--or--later-blue)](LICENSE)
+
 [Releases](https://github.com/sknowledge1/Coldplate_HA/releases) · [Changelog](CHANGELOG.md) · [Troubleshooting](docs/troubleshooting.md)
 
 Monitor your Linux PC’s coolant temperature, flow, fan and pump speeds,
