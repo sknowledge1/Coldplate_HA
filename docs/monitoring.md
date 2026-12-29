@@ -80,7 +80,7 @@ A command cannot change a pump or alarm setting. If **Unsafe control link**
 turns on or Coldplate refuses a command, check **Remote** on the PC.
 Check fallback power before using a software sensor. An OCTO can retain
 the previous reading for another 15 seconds. See the
-[service checks](https://github.com/sknowledge1/Coldplate/blob/main/docs/home-assistant.md#checks-on-the-pc).
+[service checks](https://github.com/sknowledge1/Coldplate/blob/main/docs/04_home-assistant.md#checks-on-the-pc).
 
 ## Example dashboard
 

@@ -18,7 +18,7 @@ and password. The demo uses its own key and port `3194`.
   Shared address space (`100.64.0.0/10`) and IPv6 are unsupported. The
   client uses a checked numeric address for each session and refuses
   redirects and proxies. Use an IPv4 address to avoid DNS queries.
-- The [Coldplate API](https://github.com/sknowledge1/Coldplate/blob/main/docs/home-assistant.md)
+- The [Coldplate API](https://github.com/sknowledge1/Coldplate/blob/main/docs/04_home-assistant.md)
   signs requests, replies and events over plain HTTP. Others on the
   network can read names, measurements and commands. They can also
   delay or block updates.
