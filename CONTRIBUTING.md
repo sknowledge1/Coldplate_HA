@@ -36,7 +36,7 @@ also runs hassfest and the Marketplace checks.
 
 | If you change | Check |
 | --- | --- |
-| Pairing, authentication or network handling | [Client tests](tests/test_client.py) and the [API contract](https://github.com/sknowledge1/Coldplate/blob/main/docs/home-assistant.md) |
+| Pairing, authentication or network handling | [Client tests](tests/test_client.py) and the [API contract](https://github.com/sknowledge1/Coldplate/blob/main/docs/04_home-assistant.md) |
 | Configuration, devices, entities or diagnostics | [Integration tests](tests/test_integration.py), including sleep, missing samples and reconnection |
 | Automations | [Blueprint tests](tests/test_blueprints.py) with required and optional inputs |
 | Guides or release notes | Markdown links, current UI labels, example IDs and the [release checks](tests/test_release_notes.py) |
